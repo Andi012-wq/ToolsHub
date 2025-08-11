@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple Tools Hub</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f9f9f9;
+        margin: 0;
+        padding: 0;
+        color: #333;
+    }
+    header {
+        background: #4CAF50;
+        color: white;
+        padding: 20px;
+        text-align: center;
+    }
+    h1 { margin: 0; }
+    section {
+        max-width: 900px;
+        margin: auto;
+        padding: 20px;
+    }
+    .tool {
+        background: white;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    textarea, table, input, button {
+        width: 100%;
+        padding: 10px;
+        margin-top: 10px;
+        font-size: 16px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        resize: none;
+    }
+    table {
+        border-collapse: collapse;
+    }
+    table th, table td {
+        border: 1px solid #ccc;
+        padding: 8px;
+        text-align: center;
+    }
+    button {
+        background: #4CAF50;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+    button:hover {
+        background: #45a049;
+    }
+    footer {
+        text-align: center;
+        padding: 15px;
+        background: #4CAF50;
+        color: white;
+        margin-top: 30px;
+    }
+    .success {
+        display: none;
+        padding: 10px;
+        background: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+        border-radius: 5px;
+        margin-top: 10px;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Simple Tools Hub</h1>
+    <p>Quick everyday tools in one place</p>
+</header>
+
+<section>
+
+    <!-- To-Do List -->
+    <div class="tool">
+        <h2>📝 To-Do List</h2>
+        <textarea id="todo" rows="6" placeholder="Write your tasks here..."></textarea>
+        <button onclick="saveTodo()">Save To-Do</button>
+    </div>
+
+    <!-- Weekly Planner -->
+    <div class="tool">
+        <h2>📅 Weekly Planner</h2>
+        <table>
+            <tr><th>Day</th><th>Plans</th></tr>
+            <tr><td>Monday</td><td><input id="mon"></td></tr>
+            <tr><td>Tuesday</td><td><input id="tue"></td></tr>
+            <tr><td>Wednesday</td><td><input id="wed"></td></tr>
+            <tr><td>Thursday</td><td><input id="thu"></td></tr>
+            <tr><td>Friday</td><td><input id="fri"></td></tr>
+            <tr><td>Saturday</td><td><input id="sat"></td></tr>
+            <tr><td>Sunday</td><td><input id="sun"></td></tr>
+        </table>
+        <button onclick="savePlanner()">Save Planner</button>
+    </div>
+
+    <!-- Conversion Table -->
+    <div class="tool">
+        <h2>📏 Measurement Conversion</h2>
+        <table>
+            <tr><th>From</th><th>To</th><th>Value</th></tr>
+            <tr><td>1 inch</td><td>cm</td><td>2.54</td></tr>
+            <tr><td>1 cm</td><td>inch</td><td>0.39</td></tr>
+            <tr><td>1 kg</td><td>lb</td><td>2.2</td></tr>
+            <tr><td>1 lb</td><td>kg</td><td>0.45</td></tr>
+            <tr><td>1 liter</td><td>cups</td><td>4.23</td></tr>
+        </table>
+    </div>
+
+    <!-- Contact Card -->
+    <div class="tool">
+        <h2>📇 Contact Info (Send to Email)</h2>
+        <form id="contactForm" action="https://formspree.io/f/mqalwvgr" method="POST">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email" required>
+            <input type="text" name="phone" placeholder="Phone Number">
+            <textarea name="message" placeholder="Your message..." required></textarea>
+            <button type="submit">Send</button>
+        </form>
+        <div class="success" id="successMessage">✅ Message sent successfully!</div>
+    </div>
+
+</section>
+
+<footer>
+    Made with ❤️ | Simple Tools Hub
+</footer>
+
+<script>
+    // Load saved data
+    window.onload = function() {
+        document.getElementById("todo").value = localStorage.getItem("todo") || "";
+        ["mon","tue","wed","thu","fri","sat","sun"].forEach(day => {
+            document.getElementById(day).value = localStorage.getItem(day) || "";
+        });
+    }
+
+    // Save To-Do
+    function saveTodo() {
+        localStorage.setItem("todo", document.getElementById("todo").value);
+        alert("✅ To-Do List saved!");
+    }
+
+    // Save Planner
+    function savePlanner() {
+        ["mon","tue","wed","thu","fri","sat","sun"].forEach(day => {
+            localStorage.setItem(day, document.getElementById(day).value);
+        });
+        alert("✅ Planner saved!");
+    }
+
+    // Handle Form Submission
+    document.getElementById("contactForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        var form = this;
+        fetch(form.action, {
+            method: form.method,
+            body: new FormData(form),
+            headers: { 'Accept': 'application/json' }
+        }).then(response => {
+            if (response.ok) {
+                form.reset();
+                document.getElementById("successMessage").style.display = "block";
+            } else {
+                alert("❌ Something went wrong. Try again.");
+            }
+        }).catch(error => {
+            alert("❌ Error: " + error);
+        });
+    });
+</script>
+
+</body>
+</html>
